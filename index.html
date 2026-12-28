@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calmara: seja testador</title>
+<meta name="description" content="Ajude a lançar o Calmara, um quebra-cabeça relaxante para Android. São 3 passos e é grátis.">
+<meta property="og:title" content="Calmara: seja testador">
+<meta property="og:description" content="Um quebra-cabeça relaxante para Android. Entre no teste em 3 passos.">
+<meta name="theme-color" content="#CFE6E1">
+
+<script>
+/* =====================================================
+   EDITE SÓ AQUI: cole cada link entre as aspas.
+   Enquanto um link estiver vazio, o botão dele mostra
+   "Link em breve" e não pode ser clicado.
+   ===================================================== */
+const LINKS = {
+  // 1. Grupo do Google. Ex.: https://groups.google.com/g/nome-do-grupo
+  grupo: "",
+  // 2. Participação no teste. Ex.: https://play.google.com/apps/testing/com.seunome.calmara
+  teste: "",
+  // 3. Play Store. Ex.: https://play.google.com/store/apps/details?id=com.seunome.calmara
+  loja: ""
+};
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --fundo:#CFE6E1; --papel:#F3FAF8; --tinta:#123B40; --suave:#3C6165;
+  --linha:#2B7F83; --coral:#F47F63; --borda:#A9CEC7;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--fundo);color:var(--tinta);font:400 1.0625rem/1.55 Nunito,system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:28px 20px 56px}
+h1,h2{font-family:Comfortaa,Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,13vw,5.25rem);letter-spacing:-.05em}
+h2{font-size:1.6rem;letter-spacing:-.02em}
+h3{font-size:1.15rem;font-weight:800;line-height:1.3;margin:0 0 4px}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+.topo{display:grid;gap:28px;align-items:center}
+.topo .texto p{margin-top:14px;font-size:1.15rem;max-width:34ch}
+.ir{display:inline-block;margin-top:22px}
+
+.botao{
+  display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 24px;
+  border:0;border-radius:999px;background:var(--tinta);color:#fff;
+  font:800 1.05rem/1.2 Nunito,sans-serif;text-decoration:none;cursor:pointer
+}
+.botao:hover{background:#1C5359}
+.botao.vazio{background:transparent;color:var(--suave);border:2px dashed var(--borda);cursor:default}
+
+.jogo{width:min(100%,380px);margin:0 auto}
+.grade{display:grid;grid-template-columns:repeat(4,1fr)}
+.peca{appearance:none;border:0;padding:0;background:none;aspect-ratio:1;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.peca svg{display:block;width:100%;height:100%;overflow:visible;transition:transform .28s ease-out}
+.peca path,.peca circle{fill:none;stroke:var(--linha);stroke-width:13;transition:stroke .5s}
+.pronto .peca path,.pronto .peca circle{stroke:var(--coral)}
+.status{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;align-items:center;min-height:48px;margin-top:12px;text-align:center;font-weight:700}
+.outra{background:none;border:0;padding:10px 4px;font:800 1rem Nunito,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+
+.aviso{margin-top:28px;padding:18px 20px;border-radius:18px;background:var(--tinta);color:#fff}
+.aviso .botao{margin-top:12px;background:#fff;color:var(--tinta)}
+
+.passos{margin-top:48px;scroll-margin-top:20px}
+.passos>p{margin-top:8px;color:var(--suave);max-width:60ch}
+ol{list-style:none;margin:22px 0 0;padding:0;background:var(--papel);border-radius:24px}
+ol li{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:24px 20px}
+ol li+li{border-top:2px solid var(--fundo)}
+.num{grid-row:span 2;width:44px;height:44px;border-radius:50%;border:5px solid var(--linha);display:grid;place-items:center;font:700 1.1rem/1 Comfortaa,sans-serif}
+.acao{margin-top:12px}
+.acao .botao{width:100%}
+
+.duvidas{margin-top:48px}
+.duvidas dl{margin:18px 0 0;display:grid;gap:22px 40px}
+.duvidas dt{font-weight:800}
+.duvidas dd{margin:4px 0 0;color:var(--suave)}
+footer{margin-top:48px;color:var(--suave)}
+
+@media(min-width:760px){
+  main{padding-top:56px}
+  .topo{grid-template-columns:1.1fr 1fr;gap:48px}
+  ol li{grid-template-columns:44px 1fr 220px;align-items:center;padding:26px 28px}
+  .num{grid-row:auto}
+  .acao{margin:0}
+  .duvidas dl{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <section class="topo">
+    <div class="texto">
+      <h1>Calmara</h1>
+      <p>Gire as peças, feche as linhas e respire. Um quebra-cabeça relaxante para Android que precisa de você para ser lançado.</p>
+      <a class="botao ir" href="#passos">Quero testar</a>
+    </div>
+    <div class="jogo" id="jogo">
+      <div class="grade" id="grade"></div>
+      <div class="status">
+        <span id="msg" role="status">Toque nas peças para ligar as linhas.</span>
+        <button class="outra" id="outra" type="button" hidden>Jogar outra</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="aviso" id="avisoApp" hidden>
+    <strong>Abra esta página no Chrome.</strong>
+    <p>O navegador deste aplicativo pode não estar conectado à sua conta Google, e aí os links não funcionam. Copie o endereço e cole no Chrome.</p>
+    <button class="botao" id="copiar" type="button">Copiar endereço</button>
+  </div>
+  <div class="aviso" id="avisoIos" hidden>
+    <strong>O teste é só para Android.</strong>
+    <p>Se você tem um amigo com Android, mande esta página para ele. Já ajuda muito!</p>
+  </div>
+
+  <section class="passos" id="passos">
+    <h2>Entre no teste em 3 passos</h2>
+    <p>Use a mesma conta Google nos três: a que está na Play Store do seu celular.</p>
+    <ol>
+      <li>
+        <span class="num" aria-hidden="true">1</span>
+        <div><h3>Entre no grupo</h3><p>É ele que libera o seu acesso ao teste.</p></div>
+        <div class="acao"><a class="botao" data-link="grupo">Entrar no grupo</a></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">2</span>
+        <div><h3>Aceite o convite</h3><p>Na página do Google, toque em “Tornar-se testador”.</p></div>
+        <div class="acao"><a class="botao" data-link="teste">Virar testador</a></div>
+      </li>
+      <li>
+        <span class="num" aria-hidden="true">3</span>
+        <div><h3>Instale e jogue</h3><p>Jogue um pouquinho ao longo de 14 dias. Não desinstale nem saia do teste antes disso.</p></div>
+        <div class="acao"><a class="botao" data-link="loja">Instalar o jogo</a></div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="duvidas">
+    <h2>Dúvidas rápidas</h2>
+    <dl>
+      <div><dt>Por que 14 dias?</dt><dd>O Google pede pelo menos 12 pessoas no teste por 14 dias seguidos antes de liberar o jogo para todo mundo.</dd></div>
+      <div><dt>Preciso pagar algo?</dt><dd>Não. Participar do teste é grátis.</dd></div>
+      <div><dt>O link diz que o app não está disponível. E agora?</dt><dd>Confira se você está na mesma conta Google usada no grupo. Se acabou de entrar, espere alguns minutos e tente de novo.</dd></div>
+      <div><dt>Quem vê meu e-mail?</dt><dd>Ao entrar no grupo, seu e-mail fica visível para mim, que administro o grupo. Uso só para este teste, e você pode sair quando quiser.</dd></div>
+      <div><dt>Achei um erro. Onde conto?</dt><dd>Na página do jogo na Play Store, pelo comentário privado para o desenvolvedor, ou em uma mensagem no TikTok.</dd></div>
+    </dl>
+  </section>
+
+  <footer>Obrigado por ajudar o Calmara a nascer.</footer>
+</main>
+
+<script>
+/* ---------- Botões ---------- */
+document.querySelectorAll("[data-link]").forEach(a => {
+  const url = (LINKS[a.dataset.link] || "").trim();
+  if (/^https:\/\//.test(url)) {
+    a.href = url; a.target = "_blank"; a.rel = "noopener";
+  } else {
+    a.textContent = "Link em breve";
+    a.classList.add("vazio");
+    a.setAttribute("aria-disabled", "true");
+  }
+});
+
+/* ---------- Avisos por aparelho ---------- */
+const ua = navigator.userAgent;
+if (/iPhone|iPad|iPod/i.test(ua)) document.getElementById("avisoIos").hidden = false;
+else if (/musical_ly|Bytedance|TikTok|Instagram|FBAN|FBAV/i.test(ua)) document.getElementById("avisoApp").hidden = false;
+
+document.getElementById("copiar").addEventListener("click", async e => {
+  const botao = e.currentTarget, url = location.href.split("#")[0];
+  try { await navigator.clipboard.writeText(url); botao.textContent = "Copiado!"; }
+  catch { window.prompt("Copie o endereço:", url); }
+});
+
+/* ---------- Minijogo ----------
+   Cada peça é um número: cima=1, direita=2, baixo=4, esquerda=8 */
+const N = 4, grade = document.getElementById("grade"), jogo = document.getElementById("jogo");
+const msg = document.getElementById("msg"), outra = document.getElementById("outra");
+let pecas = [], pronto = false;
+
+const ARCOS = ["M50 0A50 50 0 0 0 100 50","M100 50A50 50 0 0 0 50 100","M50 100A50 50 0 0 0 0 50","M0 50A50 50 0 0 0 50 0"];
+const PONTAS = ["M50 0V30","M100 50H70","M50 100V70","M0 50H30"];
+const girar = (b, r) => { for (r %= 4; r > 0; r--) b = ((b << 1) | (b >> 3)) & 15; return b; };
+
+function desenho(b) {
+  const lados = [0,1,2,3].filter(i => b & (1 << i));
+  if (lados.length === 1) return `<path d="${PONTAS[lados[0]]}"/><circle cx="50" cy="50" r="20"/>`;
+  if (b === 5) return '<path d="M50 0V100"/>';
+  if (b === 10) return '<path d="M0 50H100"/>';
+  return ARCOS.filter((_, i) => (b & (1 << i)) && (b & (1 << ((i + 1) % 4)))).map(d => `<path d="${d}"/>`).join("");
+}
+
+function resolvido() {
+  const v = pecas.map(p => girar(p.b, p.r));
+  return v.every((b, i) => {
+    const x = i % N, y = Math.floor(i / N);
+    const dir = x < N - 1 ? !!(v[i + 1] & 8) : false;
+    const baixo = y < N - 1 ? !!(v[i + N] & 1) : false;
+    return !!(b & 2) === dir && !!(b & 4) === baixo && !(x === 0 && b & 8) && !(y === 0 && b & 1);
+  });
+}
+
+function novaFase() {
+  let mapa;
+  do {
+    mapa = Array(N * N).fill(0);
+    for (let i = 0; i < N * N; i++) {
+      if (i % N < N - 1 && Math.random() < .62) { mapa[i] |= 2; mapa[i + 1] |= 8; }
+      if (i < N * (N - 1) && Math.random() < .62) { mapa[i] |= 4; mapa[i + N] |= 1; }
+    }
+  } while (mapa.includes(0));
+  do { pecas = mapa.map(b => ({ b, r: Math.floor(Math.random() * 4) })); } while (resolvido());
+
+  pronto = false;
+  jogo.classList.remove("pronto");
+  outra.hidden = true;
+  msg.textContent = "Toque nas peças para ligar as linhas.";
+  grade.innerHTML = "";
+  pecas.forEach((p, i) => {
+    const bt = document.createElement("button");
+    bt.type = "button"; bt.className = "peca";
+    bt.setAttribute("aria-label", `Girar peça, linha ${Math.floor(i / N) + 1}, coluna ${i % N + 1}`);
+    bt.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${desenho(p.b)}</svg>`;
+    const svg = bt.firstChild;
+    svg.style.transform = `rotate(${p.r * 90}deg)`;
+    bt.addEventListener("click", () => {
+      if (pronto) return;
+      p.r++;
+      svg.style.transform = `rotate(${p.r * 90}deg)`;
+      if (resolvido()) {
+        pronto = true;
+        jogo.classList.add("pronto");
+        msg.textContent = "Tudo ligado! No Calmara tem muito mais.";
+        outra.hidden = false;
+      }
+    });
+    grade.appendChild(bt);
+  });
+}
+outra.addEventListener("click", novaFase);
+novaFase();
+</script>
+</body>
+</html>
