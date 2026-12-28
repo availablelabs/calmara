@@ -44,7 +44,7 @@ Baixe o repositório inteiro e abra o `index.html` no navegador. Não há nada p
 
 ## Publicar no GitHub Pages
 
-1. Envie `index.html`, `calmara.mp4` e `calmara-capa.jpg` para a raiz do repositório.
+1. Envie `index.html`, `calmara.mp4`, `calmara-capa.jpg`, `favicon.svg` e `favicon.png` para a raiz do repositório.
 2. Abra **Settings > Pages**.
 3. Em **Source**, escolha **Deploy from a branch**.
 4. Selecione `main` e `/ (root)` e salve.
