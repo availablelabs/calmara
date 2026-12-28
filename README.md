@@ -2,7 +2,7 @@
 
 Página de convite para o teste fechado do **Calmara**, um quebra-cabeça relaxante de girar peças para Android. Ela leva a pessoa pelos três passos do teste: entrar no grupo, aceitar o convite e instalar o jogo.
 
-**Acesse:** https://SEU-USUARIO.github.io/calmara/
+**Acesse:** https://availablelabs.github.io/calmara/
 
 ## Quero testar
 
@@ -30,13 +30,13 @@ No começo do `index.html`, edite o bloco `LINKS`:
 
 ```js
 const LINKS = {
-  grupo: "https://groups.google.com/g/nome-do-grupo",
-  teste: "https://play.google.com/apps/testing/com.seunome.calmara",
-  loja: "https://play.google.com/store/apps/details?id=com.seunome.calmara"
+  grupo: "https://groups.google.com/g/testadores-calmara",
+  teste: "https://play.google.com/apps/testing/com.availablelabs.calmara",
+  loja: "https://play.google.com/store/apps/details?id=com.availablelabs.calmara"
 };
 ```
 
-Os endereços acima são exemplos. Cada link precisa começar com `https://`. Se um deles estiver vazio, o botão mostra "Link em breve".
+Cada link precisa começar com `https://`. Se um deles estiver vazio, o botão mostra "Link em breve".
 
 ## Rodar no computador
 
