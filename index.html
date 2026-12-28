@@ -70,6 +70,10 @@ a{color:inherit}
 .aviso{margin-top:28px;padding:18px 20px;border-radius:18px;background:var(--tinta);color:#fff}
 .aviso .botao{margin-top:12px;background:#fff;color:var(--tinta)}
 
+.video{margin-top:48px;display:grid;gap:20px;align-items:center}
+.video p{margin-top:8px;color:var(--suave);max-width:44ch}
+.video video{display:block;width:min(100%,320px);aspect-ratio:9/16;margin:0 auto;border-radius:24px;background:#0E1322}
+
 .passos{margin-top:48px;scroll-margin-top:20px}
 .passos>p{margin-top:8px;color:var(--suave);max-width:60ch}
 ol{list-style:none;margin:22px 0 0;padding:0;background:var(--papel);border-radius:24px}
@@ -87,7 +91,7 @@ footer{margin-top:48px;color:var(--suave)}
 
 @media(min-width:760px){
   main{padding-top:56px}
-  .topo{grid-template-columns:1.1fr 1fr;gap:48px}
+  .topo,.video{grid-template-columns:1.1fr 1fr;gap:48px}
   ol li{grid-template-columns:44px 1fr 220px;align-items:center;padding:26px 28px}
   .num{grid-row:auto}
   .acao{margin:0}
@@ -122,6 +126,14 @@ footer{margin-top:48px;color:var(--suave)}
     <strong>O teste é só para Android.</strong>
     <p>Se você tem um amigo com Android, mande esta página para ele. Já ajuda muito!</p>
   </div>
+
+  <section class="video">
+    <div>
+      <h2>Veja o Calmara em 34 segundos</h2>
+      <p>Aumente o som: a música e as bolhas são do próprio jogo.</p>
+    </div>
+    <video src="calmara.mp4" poster="calmara-capa.jpg" controls playsinline preload="none" aria-label="Vídeo de apresentação do Calmara, com narração e legendas"></video>
+  </section>
 
   <section class="passos" id="passos">
     <h2>Entre no teste em 3 passos</h2>

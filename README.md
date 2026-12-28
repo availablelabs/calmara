@@ -17,6 +17,7 @@ Use a mesma conta Google nos três passos. Os links estão na página.
 ## O que a página tem
 
 - Minijogo de girar peças, com fases aleatórias
+- Vídeo de apresentação com narração e legendas
 - Botões para os três passos do teste
 - Aviso para abrir no Chrome, para quem chega pelo navegador do TikTok, Instagram ou Facebook
 - Aviso para quem acessa pelo iPhone, já que o teste é só para Android
@@ -39,18 +40,18 @@ Os endereços acima são exemplos. Cada link precisa começar com `https://`. Se
 
 ## Rodar no computador
 
-Baixe o repositório e abra o `index.html` no navegador. Não há nada para instalar.
+Baixe o repositório inteiro e abra o `index.html` no navegador. Não há nada para instalar.
 
 ## Publicar no GitHub Pages
 
-1. Envie o `index.html` para a raiz do repositório.
+1. Envie `index.html`, `calmara.mp4` e `calmara-capa.jpg` para a raiz do repositório.
 2. Abra **Settings > Pages**.
 3. Em **Source**, escolha **Deploy from a branch**.
 4. Selecione `main` e `/ (root)` e salve.
 
 ## Tecnologias
 
-HTML, CSS e JavaScript em um único arquivo, sem dependências para instalar. As fontes Comfortaa e Nunito são carregadas do Google Fonts.
+HTML, CSS e JavaScript em um único arquivo, mais o vídeo e a capa, sem dependências para instalar. As fontes Comfortaa e Nunito são carregadas do Google Fonts.
 
 ## Privacidade
 
