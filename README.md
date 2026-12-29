@@ -2,7 +2,7 @@
 
 Página de convite para o teste fechado do **Calmara**, um quebra-cabeça relaxante de girar peças para Android. Ela leva a pessoa pelos três passos do teste: entrar no grupo, aceitar o convite e instalar o jogo.
 
-**Acesse:** https://availablelabs.github.io/calmara/
+**Acesse:** https://availablelabs.github.io/calmara/test
 
 ## Quero testar
 
